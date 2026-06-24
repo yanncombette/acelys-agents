@@ -1,0 +1,45 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(az boards:*)",
+      "Bash(az devops:*)",
+      "Bash(python3:*)",
+      "Bash(mkdir:*)",
+      "Bash(find:*)",
+      "Bash(glob:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /home/yann.combette@acelys.local/dev/acelys-agents/hooks/protect-stories.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /home/yann.combette@acelys.local/dev/acelys-agents/hooks/no-board-writes.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /home/yann.combette@acelys.local/dev/acelys-agents/hooks/log-tool-use.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

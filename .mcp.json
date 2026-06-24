@@ -1,0 +1,43 @@
+{
+  "mcpServers": {
+
+    "jira": {
+      "_when_to_use": "Recherche Jira interactive — lister des tickets, filtrer par sprint, chercher par mot-clé. Complément au /po:ticket qui lui se concentre sur UN ticket précis.",
+      "_install": "pip install mcp-atlassian  ou  uvx mcp-atlassian",
+      "_tools_you_get": "jira_get_issue, jira_search, jira_list_projects, jira_list_sprints, jira_get_transitions",
+      "command": "uvx",
+      "args": ["mcp-atlassian"],
+      "env": {
+        "JIRA_URL": "https://VOTRE-ORG.atlassian.net",
+        "JIRA_USERNAME": "votre@email.com",
+        "JIRA_API_TOKEN": "votre-token-api"
+      }
+    },
+
+    "postgres": {
+      "_when_to_use": "Requêtes SQL directes sur votre base de données. Le data scientist peut explorer le schéma, lancer des SELECT, et Claude peut construire des requêtes à partir d'une question en langage naturel.",
+      "_install": "npx est suffisant (node requis)",
+      "_tools_you_get": "query (SELECT only — lecture seule par défaut), list_tables, describe_table",
+      "_security": "Ne pas committer POSTGRES_URL avec le mot de passe. Utiliser une variable d'env ou un fichier .env.local ignoré par git.",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres"],
+      "env": {
+        "POSTGRES_URL": "postgresql://USER:PASSWORD@localhost:5432/NOM_BASE"
+      }
+    },
+
+    "sqlite": {
+      "_when_to_use": "Bases SQLite locales — fichiers .db, .sqlite. Idéal pour le data scientist qui travaille avec des datasets locaux ou des exports.",
+      "_install": "npx est suffisant",
+      "_tools_you_get": "query, list_tables, describe_table, list_databases",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sqlite",
+        "--db-path",
+        "/CHEMIN/VERS/VOTRE-BASE.db"
+      ]
+    }
+
+  }
+}

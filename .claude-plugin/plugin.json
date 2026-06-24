@@ -1,0 +1,19 @@
+{
+  "name": "acelys-agents",
+  "version": "1.0.0",
+  "description": "Plugin éducatif minimal — commande ticket uniquement. Clonez-le pour construire le vôtre.",
+  "author": {
+    "name": "Yann Combette"
+  },
+  "license": "MIT",
+  "keywords": [
+    "azure-devops",
+    "tickets",
+    "po",
+    "agile",
+    "stories"
+  ],
+  "skills": [
+    "./skills/po/"
+  ]
+}
