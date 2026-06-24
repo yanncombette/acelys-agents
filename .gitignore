@@ -1,0 +1,8 @@
+# Hook runtime logs (generated at runtime, not source)
+hooks/.tool-log
+
+# OS / editor noise
+.DS_Store
+.idea/
+.vscode/
+*.swp
